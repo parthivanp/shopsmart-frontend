@@ -1,0 +1,323 @@
+const products = [
+  {
+    id: 1,
+    title: "Wireless Noise-Cancelling Headphones",
+    category: "Electronics",
+    price: 299.99,
+    oldPrice: 399.99,
+    rating: 4.8,
+    reviews: 2847,
+    image:
+      "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80",
+    badge: "Best Seller",
+    discount: "-25%",
+    stock: true,
+    description:
+      "Premium wireless headphones with active noise cancellation and 30-hour battery life.",
+  },
+  {
+    id: 2,
+    title: "Smart Watch Pro Series 7",
+    category: "Electronics",
+    price: 449.99,
+    oldPrice: 0,
+    rating: 4.9,
+    reviews: 5432,
+    image:
+      "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=900&q=80",
+    badge: "New Arrival",
+    discount: "",
+    stock: true,
+    description:
+      "Advanced smartwatch with health tracking, AMOLED display, and smart notifications.",
+  },
+  {
+    id: 3,
+    title: "Premium Running Shoes",
+    category: "Sports",
+    price: 159.99,
+    oldPrice: 0,
+    rating: 4.6,
+    reviews: 3421,
+    image:
+      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80",
+    badge: "Top Rated",
+    discount: "",
+    stock: true,
+    description:
+      "Lightweight running shoes built for speed, grip, and all-day comfort.",
+  },
+  {
+    id: 4,
+    title: "Stainless Steel Water Bottle",
+    category: "Lifestyle",
+    price: 34.99,
+    oldPrice: 0,
+    rating: 4.8,
+    reviews: 6782,
+    image:
+      "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=900&q=80",
+    badge: "Eco Choice",
+    discount: "",
+    stock: true,
+    description:
+      "Insulated steel bottle that keeps beverages cold for 24 hours and hot for 12 hours.",
+  },
+  {
+    id: 5,
+    title: "Minimalist Leather Backpack",
+    category: "Fashion",
+    price: 129.99,
+    oldPrice: 179.99,
+    rating: 4.7,
+    reviews: 1243,
+    image:
+      "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=80",
+    badge: "Featured",
+    discount: "-28%",
+    stock: true,
+    description:
+      "Stylish and functional backpack with laptop sleeve and water-resistant finish.",
+  },
+  {
+    id: 6,
+    title: "4K Action Camera",
+    category: "Electronics",
+    price: 349.99,
+    oldPrice: 449.99,
+    rating: 4.7,
+    reviews: 892,
+    image:
+      "https://images.unsplash.com/photo-1510127034890-ba27508e9f1c?auto=format&fit=crop&w=900&q=80",
+    badge: "Outdoor Pick",
+    discount: "-20%",
+    stock: true,
+    description:
+      "Compact action camera for travel and adventure with ultra-wide lens and stabilization.",
+  },
+  {
+    id: 7,
+    title: "Wireless Charging Stand",
+    category: "Electronics",
+    price: 59.99,
+    oldPrice: 79.99,
+    rating: 4.5,
+    reviews: 1544,
+    image:
+      "https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=900&q=80",
+    badge: "Desk Essential",
+    discount: "-15%",
+    stock: true,
+    description:
+      "Fast wireless charging stand for phones and earbuds with sleek upright design.",
+  },
+  {
+    id: 8,
+    title: "Yoga Mat Premium",
+    category: "Sports",
+    price: 49.99,
+    oldPrice: 69.99,
+    rating: 4.4,
+    reviews: 980,
+    image:
+      "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=900&q=80",
+    badge: "Fitness Pick",
+    discount: "-20%",
+    stock: true,
+    description:
+      "Comfortable anti-slip yoga mat made for workouts, stretching, and meditation.",
+  },
+  {
+    id: 9,
+    title: "Bluetooth Party Speaker",
+    category: "Electronics",
+    price: 119.99,
+    oldPrice: 149.99,
+    rating: 4.0,
+    reviews: 2223,
+    image:
+      "https://images.unsplash.com/photo-1589003077984-894e133dabab?auto=format&fit=crop&w=900&q=80",
+    badge: "Hot Deal",
+    discount: "-20%",
+    stock: true,
+    description:
+      "Portable Bluetooth speaker with deep bass, long battery life, and splash resistance.",
+  },
+  {
+    id: 10,
+    title: "Oversized Streetwear Hoodie",
+    category: "Fashion",
+    price: 69.99,
+    oldPrice: 89.99,
+    rating: 4.5,
+    reviews: 733,
+    image:
+      "https://images.unsplash.com/photo-1616030257764-0fe6a2f05138?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    badge: "Trending",
+    discount: "-22%",
+    stock: true,
+    description:
+      "Comfort-fit hoodie with soft fleece lining and modern urban styling.",
+  },
+  {
+    id: 11,
+    title: "Classic UV Sunglasses",
+    category: "Fashion",
+    price: 39.99,
+    oldPrice: 59.99,
+    rating: 4.3,
+    reviews: 512,
+    image:
+      "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=80",
+    badge: "Summer Pick",
+    discount: "-18%",
+    stock: true,
+    description:
+      "Lightweight UV-protection sunglasses with premium frame and timeless design.",
+  },
+  {
+    id: 12,
+    title: "Urban White Sneakers",
+    category: "Fashion",
+    price: 89.99,
+    oldPrice: 129.99,
+    rating: 4.4,
+    reviews: 881,
+    image:
+      "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=80",
+    badge: "Style Pick",
+    discount: "-30%",
+    stock: true,
+    description:
+      "Versatile everyday sneakers designed for comfort and casual wear.",
+  },
+  {
+    id: 13,
+    title: "Modern Bedside Lamp",
+    category: "Home",
+    price: 45.99,
+    oldPrice: 59.99,
+    rating: 4.5,
+    reviews: 632,
+    image:
+      "https://images.unsplash.com/photo-1735807026641-dc0b979564bd?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    badge: "Home Decor",
+    discount: "-12%",
+    stock: true,
+    description:
+      "Warm ambient bedside lamp with minimalist design and touch controls.",
+  },
+  {
+    id: 14,
+    title: "Ergonomic Accent Chair",
+    category: "Home",
+    price: 219.99,
+    oldPrice: 279.99,
+    rating: 4.7,
+    reviews: 415,
+    image:
+      "https://images.unsplash.com/photo-1690839205180-0292b072cd4d?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    badge: "Comfort Pick",
+    discount: "-21%",
+    stock: true,
+    description:
+      "Elegant accent chair designed for long sitting comfort and modern interiors.",
+  },
+  {
+    id: 15,
+    title: "Mechanical Gaming Keyboard",
+    category: "Electronics",
+    price: 99.99,
+    oldPrice: 139.99,
+    rating: 4.8,
+    reviews: 2751,
+    image:
+      "https://images.unsplash.com/photo-1511467687858-23d96c32e4ae?auto=format&fit=crop&w=900&q=80",
+    badge: "Gamer Pick",
+    discount: "-28%",
+    stock: true,
+    description:
+      "RGB mechanical keyboard with tactile switches and durable aluminum frame.",
+  },
+  {
+    id: 16,
+    title: "Wireless Precision Mouse",
+    category: "Electronics",
+    price: 54.99,
+    oldPrice: 74.99,
+    rating: 3.6,
+    reviews: 1399,
+    image:
+      "https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=900&q=80",
+    badge: "Office Pick",
+    discount: "-17%",
+    stock: true,
+    description:
+      "Ergonomic wireless mouse with precision tracking and silent clicks.",
+  },
+  {
+    id: 17,
+    title: " Football ",
+    category: "Sports",
+    price: 299.99,
+    oldPrice: 399.99,
+    rating: 4.2,
+    reviews: 388,
+    image:
+      "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    badge: "Game Day",
+    discount: "-10%",
+    stock: true,
+    description: "Durable football built for turf, practice.",
+  },
+  {
+    id: 18,
+    title: " Cricket Bat",
+    category: "Sports",
+    price: 189.99,
+    oldPrice: 239.99,
+    rating: 4.7,
+    reviews: 297,
+    image:
+      "https://images.unsplash.com/photo-1646282814550-f521d9b57a59?q=80&w=627&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    badge: "Pro Choice",
+    discount: "-20%",
+    stock: true,
+    description:
+      "Powerful English willow cricket bat with balanced pickup and strong stroke play.",
+  },
+  {
+    id: 19,
+    title: "Hydrating Skin Care Kit",
+    category: "Lifestyle",
+    price: 79.99,
+    oldPrice: 109.99,
+    rating: 4.2,
+    reviews: 648,
+    image:
+      "https://images.unsplash.com/photo-1633793566189-8e9fe6f817fc?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    badge: "Self Care",
+    discount: "-26%",
+    stock: true,
+    description:
+      "Daily skincare combo with cleanser, serum, and moisturizer for healthy skin.",
+  },
+  {
+    id: 20,
+    title: "Luxury Cotton Bedsheet Set",
+    category: "Home",
+    price: 89.99,
+    oldPrice: 119.99,
+    rating: 3.5,
+    reviews: 854,
+    image:
+      "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80",
+    badge: "Premium Home",
+    discount: "-18%",
+    stock: true,
+    description:
+      "Soft luxury cotton bedsheet set with elegant finish for premium bedroom comfort.",
+  },
+];
+
+export default products;
