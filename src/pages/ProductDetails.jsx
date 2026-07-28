@@ -1,17 +1,27 @@
 import { Link, useParams } from "react-router-dom";
 import { useStore } from "../context/StoreContext";
+import { formatPrice } from "../utils/formatPrice";
 
 export default function ProductDetails() {
   const { id } = useParams();
-  const { products, addToCart, toggleWishlist, wishlist } = useStore();
 
-  const product = products.find((item) => item.id === Number(id));
+  const {
+    products,
+    addToCart,
+    toggleWishlist,
+    wishlist,
+    isCartActionPending,
+    isWishlistActionPending,
+  } = useStore();
+
+  const product = products.find((item) => item._id === id);
 
   if (!product) {
     return (
       <section className="page-section">
         <div className="container empty-box">
           <h2>Product not found</h2>
+
           <Link to="/shop" className="hero-primary-btn">
             Back to Shop
           </Link>
@@ -22,11 +32,15 @@ export default function ProductDetails() {
 
   const relatedProducts = products
     .filter(
-      (item) => item.category === product.category && item.id !== product.id,
+      (item) => item.category === product.category && item._id !== product._id,
     )
     .slice(0, 4);
 
-  const isWishlisted = wishlist.some((item) => item.id === product.id);
+  const isWishlisted = wishlist.some(
+    (item) => item.product?._id === product._id,
+  );
+  const cartBusy = isCartActionPending(product._id);
+  const wishlistBusy = isWishlistActionPending(product._id);
 
   return (
     <section className="page-section">
@@ -42,6 +56,7 @@ export default function ProductDetails() {
 
           <div className="details-content">
             <span className="details-category">{product.category}</span>
+
             <h1 className="details-title">{product.title}</h1>
 
             <div className="product-rating details-rating">
@@ -51,10 +66,13 @@ export default function ProductDetails() {
             </div>
 
             <div className="details-price-row">
-              <span className="details-price">${product.price.toFixed(2)}</span>
+              <span className="details-price">
+                {formatPrice(product.price)}
+              </span>
+
               {product.oldPrice > 0 && (
                 <span className="details-old-price">
-                  ${product.oldPrice.toFixed(2)}
+                  {formatPrice(product.oldPrice)}
                 </span>
               )}
             </div>
@@ -64,26 +82,38 @@ export default function ProductDetails() {
             <div className="details-meta">
               <div>
                 <strong>Status:</strong>{" "}
-                {product.stock ? "In Stock" : "Out of Stock"}
+                {product.stock > 0
+                  ? `In Stock (${product.stock} left)`
+                  : "Out of Stock"}
               </div>
+
               <div>
                 <strong>Badge:</strong> {product.badge || "Featured Product"}
               </div>
+
               <div>
-                <strong>Discount:</strong> {product.discount || "No discount"}
+                <strong>Discount:</strong>{" "}
+                {product.discount > 0 ? `${product.discount}%` : "No Discount"}
               </div>
             </div>
 
             <div className="details-actions">
               <button
+                type="button"
                 className="add-cart-btn"
-                onClick={() => addToCart(product)}
+                disabled={cartBusy}
+                onClick={() => addToCart(product._id)}
               >
-                Add to Cart
+                {cartBusy ? "Adding..." : "Add to Cart"}
               </button>
+
               <button
-                className={`details-wishlist-btn ${isWishlisted ? "active-outline" : ""}`}
-                onClick={() => toggleWishlist(product)}
+                type="button"
+                disabled={wishlistBusy}
+                className={`details-wishlist-btn ${
+                  isWishlisted ? "active-outline" : ""
+                }`}
+                onClick={() => toggleWishlist(product._id)}
               >
                 {isWishlisted ? "Remove Wishlist" : "Add to Wishlist"}
               </button>
@@ -95,6 +125,7 @@ export default function ProductDetails() {
           <div className="section-flex">
             <div>
               <h2 className="home-section-title">Related Products</h2>
+
               <p className="section-subtitle">Products you may also like</p>
             </div>
           </div>
@@ -102,8 +133,8 @@ export default function ProductDetails() {
           <div className="product-grid four-col">
             {relatedProducts.map((item) => (
               <Link
-                key={item.id}
-                to={`/product/${item.id}`}
+                key={item._id}
+                to={`/product/${item._id}`}
                 className="related-card"
               >
                 <img
@@ -111,9 +142,11 @@ export default function ProductDetails() {
                   alt={item.title}
                   className="related-image"
                 />
+
                 <div className="related-body">
                   <h4>{item.title}</h4>
-                  <p>${item.price.toFixed(2)}</p>
+
+                  <p>{formatPrice(item.price)}</p>
                 </div>
               </Link>
             ))}

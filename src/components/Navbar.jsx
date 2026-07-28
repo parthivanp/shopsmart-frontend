@@ -3,33 +3,39 @@ import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useStore } from "../context/StoreContext";
 
-const categories = ["Electronics", "Fashion", "Sports", "Lifestyle", "Home"];
-
 export default function Navbar() {
   const { currentUser, logout } = useAuth();
-  const { cart, wishlist, searchTerm, setSearchTerm } = useStore();
+  const { cart, wishlist, categories, searchTerm, setSearchTerm } = useStore();
+
   const [showCategories, setShowCategories] = useState(false);
   const [mobileMenu, setMobileMenu] = useState(false);
+
   const closeTimer = useRef(null);
   const navigate = useNavigate();
 
+  const isAdmin = currentUser?.role === "admin";
   const totalCartItems = cart.reduce((sum, item) => sum + item.quantity, 0);
 
   useEffect(() => {
     return () => {
-      if (closeTimer.current) clearTimeout(closeTimer.current);
+      if (closeTimer.current) {
+        clearTimeout(closeTimer.current);
+      }
     };
   }, []);
 
   const openDropdown = () => {
-    if (closeTimer.current) clearTimeout(closeTimer.current);
+    if (closeTimer.current) {
+      clearTimeout(closeTimer.current);
+    }
+
     setShowCategories(true);
   };
 
   const closeDropdown = () => {
     closeTimer.current = setTimeout(() => {
       setShowCategories(false);
-    }, 220);
+    }, 200);
   };
 
   const handleLogout = () => {
@@ -41,102 +47,158 @@ export default function Navbar() {
   const handleCategoryClick = (category) => {
     setShowCategories(false);
     setMobileMenu(false);
-    navigate(`/shop?category=${category}`);
+    setSearchTerm("");
+
+    if (!category) {
+      navigate("/shop");
+      return;
+    }
+
+    navigate(`/shop?category=${encodeURIComponent(category)}`);
+  };
+
+  const closeMobileMenu = () => {
+    setMobileMenu(false);
   };
 
   return (
     <header className="navbar">
       <div className="container navbar-inner">
-        <Link to="/home" className="brand">
-          <div className="brand-icon">✦</div>
-          <span>ShopSmart</span>
+        <Link to={isAdmin ? "/admin/dashboard" : "/home"} className="brand">
+          <div className="brand-mark" aria-hidden="true">
+            SS
+          </div>
+
+          <div className="brand-copy">
+            <span>ShopSmart</span>
+            <small>Modern E-Commerce Platform</small>
+          </div>
         </Link>
 
-        <div className="nav-search">
-          <input
-            type="text"
-            placeholder="Search products, brands and deals..."
-            value={searchTerm}
-            onChange={(e) => {
-              setSearchTerm(e.target.value);
-              navigate("/shop");
-            }}
-          />
-        </div>
+        {!isAdmin && (
+          <div className="nav-search">
+            <input
+              type="text"
+              placeholder="Search products..."
+              value={searchTerm}
+              onChange={(e) => {
+                setSearchTerm(e.target.value);
+                navigate("/shop");
+              }}
+            />
+          </div>
+        )}
 
         <button
+          type="button"
           className="menu-toggle"
           onClick={() => setMobileMenu((prev) => !prev)}
         >
-          ☰
+          Menu
         </button>
 
         <nav className={`nav-links ${mobileMenu ? "open" : ""}`}>
-          <NavLink to="/home" onClick={() => setMobileMenu(false)}>
-            Home
-          </NavLink>
-          <NavLink to="/shop" onClick={() => setMobileMenu(false)}>
-            Shop
-          </NavLink>
+          {isAdmin ? (
+            <>
+              <NavLink to="/admin/dashboard" onClick={closeMobileMenu}>
+                Dashboard
+              </NavLink>
 
-          <div
-            className="nav-dropdown"
-            onMouseEnter={openDropdown}
-            onMouseLeave={closeDropdown}
-          >
-            <button
-              className="plain-link"
-              onClick={() => setShowCategories((prev) => !prev)}
-            >
-              Categories ▾
-            </button>
+              <NavLink to="/admin/products" onClick={closeMobileMenu}>
+                Products
+              </NavLink>
 
-            {showCategories && (
-              <div className="dropdown-menu">
-                {categories.map((category) => (
-                  <button
-                    key={category}
-                    className="dropdown-item"
-                    onClick={() => handleCategoryClick(category)}
-                  >
-                    {category}
-                  </button>
-                ))}
+              <NavLink to="/admin/orders" onClick={closeMobileMenu}>
+                Orders
+              </NavLink>
+
+              <NavLink to="/admin/users" onClick={closeMobileMenu}>
+                Users
+              </NavLink>
+
+              <button className="nav-btn light-btn" onClick={handleLogout}>
+                Logout
+              </button>
+            </>
+          ) : (
+            <>
+              <NavLink to="/home" onClick={closeMobileMenu}>
+                Home
+              </NavLink>
+
+              <NavLink to="/shop" onClick={closeMobileMenu}>
+                Shop
+              </NavLink>
+
+              <div
+                className="nav-dropdown"
+                onMouseEnter={openDropdown}
+                onMouseLeave={closeDropdown}
+              >
+                <button
+                  type="button"
+                  className="plain-link"
+                  onClick={() => setShowCategories((prev) => !prev)}
+                >
+                  Categories ▾
+                </button>
+
+                {showCategories && (
+                  <div className="dropdown-menu">
+                    <button
+                      type="button"
+                      className="dropdown-item"
+                      onClick={() => handleCategoryClick("")}
+                    >
+                      All
+                    </button>
+
+                    {categories.map((category) => (
+                      <button
+                        key={category._id}
+                        type="button"
+                        className="dropdown-item"
+                        onClick={() => handleCategoryClick(category.name)}
+                      >
+                        {category.name}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
-            )}
-          </div>
 
-          <NavLink to="/wishlist" onClick={() => setMobileMenu(false)}>
-            Wishlist ({wishlist.length})
-          </NavLink>
+              <NavLink to="/wishlist" onClick={closeMobileMenu}>
+                Wishlist ({wishlist.length})
+              </NavLink>
 
-          <NavLink
-            to="/cart"
-            className="cart-link"
-            onClick={() => setMobileMenu(false)}
-          >
-            Cart
-            {totalCartItems > 0 && (
-              <span className="cart-count">{totalCartItems}</span>
-            )}
-          </NavLink>
+              <NavLink
+                to="/cart"
+                className="cart-link"
+                onClick={closeMobileMenu}
+              >
+                Cart
+                {totalCartItems > 0 && (
+                  <span className="cart-count">{totalCartItems}</span>
+                )}
+              </NavLink>
 
-          <NavLink to="/contact" onClick={() => setMobileMenu(false)}>
-            Contact
-          </NavLink>
-          <NavLink to="/profile" onClick={() => setMobileMenu(false)}>
-            Profile
-          </NavLink>
+              <NavLink to="/orders" onClick={closeMobileMenu}>
+                Orders
+              </NavLink>
 
-          {currentUser?.role === "admin" && (
-            <NavLink to="/admin" onClick={() => setMobileMenu(false)}>
-              Admin
-            </NavLink>
+              <NavLink to="/contact" onClick={closeMobileMenu}>
+                Contact
+              </NavLink>
+
+              <NavLink to="/profile" onClick={closeMobileMenu}>
+                Profile
+              </NavLink>
+
+              <button className="nav-btn light-btn" onClick={handleLogout}>
+                Logout
+              </button>
+            </>
           )}
-
-          <button className="nav-btn light-btn" onClick={handleLogout}>
-            Logout
-          </button>
         </nav>
       </div>
     </header>

@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useStore } from "../context/StoreContext";
+import { formatPrice } from "../utils/formatPrice";
 
 export default function Checkout() {
-  const { cart, subtotal, shipping, tax, total, clearCart } = useStore();
+  const { cart, subtotal, shipping, tax, total, placeOrder } = useStore();
+
   const navigate = useNavigate();
 
   const [form, setForm] = useState({
@@ -16,6 +18,7 @@ export default function Checkout() {
   });
 
   const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
     setForm((prev) => ({
@@ -24,7 +27,7 @@ export default function Checkout() {
     }));
   };
 
-  const placeOrder = (e) => {
+  const handlePlaceOrder = async (e) => {
     e.preventDefault();
 
     if (Object.values(form).some((value) => !value.trim())) {
@@ -32,16 +35,30 @@ export default function Checkout() {
       return;
     }
 
-    clearCart();
+    setLoading(true);
+
+    const result = await placeOrder();
+
+    setLoading(false);
+
+    if (!result.success) {
+      setMessage(result.message);
+      return;
+    }
+
     setMessage("Order placed successfully!");
-    setTimeout(() => navigate("/profile"), 1200);
+
+    setTimeout(() => {
+      navigate("/orders");
+    }, 1200);
   };
 
   return (
     <section className="page-section">
       <div className="container checkout-grid">
-        <form className="checkout-form-box" onSubmit={placeOrder}>
+        <form className="checkout-form-box" onSubmit={handlePlaceOrder}>
           <h1 className="section-title">Checkout</h1>
+
           <p className="section-subtitle">Complete your order securely.</p>
 
           {message && <div className="compare-banner">{message}</div>}
@@ -53,30 +70,35 @@ export default function Checkout() {
               value={form.name}
               onChange={handleChange}
             />
+
             <input
               name="email"
               placeholder="Email Address"
               value={form.email}
               onChange={handleChange}
             />
+
             <input
               name="address"
               placeholder="Street Address"
               value={form.address}
               onChange={handleChange}
             />
+
             <input
               name="city"
               placeholder="City"
               value={form.city}
               onChange={handleChange}
             />
+
             <input
               name="zip"
               placeholder="ZIP Code"
               value={form.zip}
               onChange={handleChange}
             />
+
             <input
               name="card"
               placeholder="Card Number"
@@ -85,8 +107,8 @@ export default function Checkout() {
             />
           </div>
 
-          <button type="submit" className="checkout-btn">
-            Place Order
+          <button type="submit" className="checkout-btn" disabled={loading}>
+            {loading ? "Placing Order..." : "Place Order"}
           </button>
         </form>
 
@@ -95,30 +117,34 @@ export default function Checkout() {
 
           <div className="checkout-items">
             {cart.map((item) => (
-              <div key={item.id} className="checkout-item">
+              <div key={item._id} className="checkout-item">
                 <span>
-                  {item.title} × {item.quantity}
+                  {item.product.title} × {item.quantity}
                 </span>
-                <span>${(item.price * item.quantity).toFixed(2)}</span>
+
+                <span>{formatPrice(item.product.price * item.quantity)}</span>
               </div>
             ))}
           </div>
 
           <div className="summary-row">
             <span>Subtotal</span>
-            <span>${subtotal.toFixed(2)}</span>
+            <span>{formatPrice(subtotal)}</span>
           </div>
+
           <div className="summary-row">
             <span>Shipping</span>
-            <span>${shipping.toFixed(2)}</span>
+            <span>{formatPrice(shipping)}</span>
           </div>
+
           <div className="summary-row">
             <span>Tax</span>
-            <span>${tax.toFixed(2)}</span>
+            <span>{formatPrice(tax)}</span>
           </div>
+
           <div className="summary-row total-row">
             <span>Total</span>
-            <span>${total.toFixed(2)}</span>
+            <span>{formatPrice(total)}</span>
           </div>
         </div>
       </div>

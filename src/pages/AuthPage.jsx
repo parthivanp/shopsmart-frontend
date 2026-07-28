@@ -8,6 +8,7 @@ export default function AuthPage() {
 
   const [activeTab, setActiveTab] = useState("signin");
   const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const [signupForm, setSignupForm] = useState({
     name: "",
@@ -20,7 +21,7 @@ export default function AuthPage() {
     password: "",
   });
 
-  const handleSignup = (e) => {
+  const handleSignup = async (e) => {
     e.preventDefault();
 
     if (!signupForm.name || !signupForm.email || !signupForm.password) {
@@ -28,18 +29,25 @@ export default function AuthPage() {
       return;
     }
 
-    const result = signup(signupForm);
-    if (!result.success) {
-      setMessage(result.message);
-      return;
-    }
+    setLoading(true);
 
+    const result = await signup(signupForm);
+
+    setLoading(false);
     setMessage(result.message);
-    setActiveTab("signin");
-    setSignupForm({ name: "", email: "", password: "" });
+
+    if (result.success) {
+      setSignupForm({
+        name: "",
+        email: "",
+        password: "",
+      });
+
+      navigate(result.user?.role === "admin" ? "/admin/dashboard" : "/home");
+    }
   };
 
-  const handleSignin = (e) => {
+  const handleSignin = async (e) => {
     e.preventDefault();
 
     if (!signinForm.email || !signinForm.password) {
@@ -47,13 +55,23 @@ export default function AuthPage() {
       return;
     }
 
-    const result = login(signinForm);
+    setLoading(true);
+
+    const result = await login(signinForm);
+
+    setLoading(false);
+
     if (!result.success) {
       setMessage(result.message);
       return;
     }
 
-    navigate("/home");
+    setSigninForm({
+      email: "",
+      password: "",
+    });
+
+    navigate(result.user?.role === "admin" ? "/admin/dashboard" : "/home");
   };
 
   return (
@@ -61,20 +79,21 @@ export default function AuthPage() {
       <div className="auth-left-panel">
         <div className="auth-content-overlay">
           <span className="auth-tag">
-            ✦shopsmart – a smart, modern e-commerce
-            platform built with innovation and pride
+            ✦ ShopSmart - A modern e-commerce platform for everyday shopping.
           </span>
-          <h1>Shop smarter with a premium modern storefront</h1>
+
+          <h1>Shop better with a premium modern storefront</h1>
+
           <p>
-            Compare products, manage wishlist, control your cart, and explore a
-            cleaner shopping experience with ShopSmart.
+            Browse products, manage your wishlist, control your cart, and enjoy
+            a cleaner shopping experience with ShopSmart.
           </p>
 
           <div className="auth-feature-list">
-            <div>✓ best offers</div>
-            <div>✓ Compare any 2 products</div>
-            <div>✓ Wishlist and cart management</div>
-            <div>✓ Better shopping workflow</div>
+            <div>✓ Best Offers</div>
+            <div>✓ Wishlist & Cart Management</div>
+            <div>✓ Secure Checkout Flow</div>
+            <div>✓ Better Shopping Workflow</div>
           </div>
         </div>
       </div>
@@ -91,6 +110,7 @@ export default function AuthPage() {
             >
               Sign In
             </button>
+
             <button
               className={activeTab === "signup" ? "tab-btn active" : "tab-btn"}
               onClick={() => {
@@ -107,69 +127,89 @@ export default function AuthPage() {
           {activeTab === "signin" ? (
             <form className="auth-form-final" onSubmit={handleSignin}>
               <h2>Welcome Back</h2>
+
               <p>Login to continue your shopping journey.</p>
 
               <input
                 type="email"
-                placeholder="Email address"
+                placeholder="Email Address"
                 value={signinForm.email}
                 onChange={(e) =>
-                  setSigninForm((prev) => ({ ...prev, email: e.target.value }))
+                  setSigninForm({
+                    ...signinForm,
+                    email: e.target.value,
+                  })
                 }
               />
+
               <input
                 type="password"
                 placeholder="Password"
                 value={signinForm.password}
                 onChange={(e) =>
-                  setSigninForm((prev) => ({
-                    ...prev,
+                  setSigninForm({
+                    ...signinForm,
                     password: e.target.value,
-                  }))
+                  })
                 }
               />
 
-              <button type="submit" className="auth-submit-btn">
-                Sign In
+              <button
+                type="submit"
+                className="auth-submit-btn"
+                disabled={loading}
+              >
+                {loading ? "Signing In..." : "Sign In"}
               </button>
-
-          
             </form>
           ) : (
             <form className="auth-form-final" onSubmit={handleSignup}>
               <h2>Create Account</h2>
+
               <p>Join ShopSmart and start exploring better deals.</p>
 
               <input
                 type="text"
-                placeholder="Full name"
+                placeholder="Full Name"
                 value={signupForm.name}
                 onChange={(e) =>
-                  setSignupForm((prev) => ({ ...prev, name: e.target.value }))
-                }
-              />
-              <input
-                type="email"
-                placeholder="Email address"
-                value={signupForm.email}
-                onChange={(e) =>
-                  setSignupForm((prev) => ({ ...prev, email: e.target.value }))
-                }
-              />
-              <input
-                type="password"
-                placeholder="Create password"
-                value={signupForm.password}
-                onChange={(e) =>
-                  setSignupForm((prev) => ({
-                    ...prev,
-                    password: e.target.value,
-                  }))
+                  setSignupForm({
+                    ...signupForm,
+                    name: e.target.value,
+                  })
                 }
               />
 
-              <button type="submit" className="auth-submit-btn">
-                Create Account
+              <input
+                type="email"
+                placeholder="Email Address"
+                value={signupForm.email}
+                onChange={(e) =>
+                  setSignupForm({
+                    ...signupForm,
+                    email: e.target.value,
+                  })
+                }
+              />
+
+              <input
+                type="password"
+                placeholder="Create Password"
+                value={signupForm.password}
+                onChange={(e) =>
+                  setSignupForm({
+                    ...signupForm,
+                    password: e.target.value,
+                  })
+                }
+              />
+
+              <button
+                type="submit"
+                className="auth-submit-btn"
+                disabled={loading}
+              >
+                {loading ? "Creating Account..." : "Create Account"}
               </button>
             </form>
           )}

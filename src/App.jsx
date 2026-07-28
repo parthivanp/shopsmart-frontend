@@ -10,6 +10,7 @@ import Shop from "./pages/Shop";
 import Wishlist from "./pages/Wishlist";
 import Cart from "./pages/Cart";
 import Checkout from "./pages/Checkout";
+import Orders from "./pages/Orders";
 import ProductDetails from "./pages/ProductDetails";
 import Contact from "./pages/Contact";
 import Profile from "./pages/Profile";
@@ -31,6 +32,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Navigate to="/auth" replace />} />
           <Route path="/auth" element={<AuthPage />} />
+          <Route path="/admin" element={<Navigate to="/admin/dashboard" replace />} />
 
           <Route
             path="/home"
@@ -73,6 +75,14 @@ export default function App() {
             }
           />
           <Route
+            path="/orders"
+            element={
+              <PrivateRoute>
+                <Orders />
+              </PrivateRoute>
+            }
+          />
+          <Route
             path="/product/:id"
             element={
               <PrivateRoute>
@@ -97,7 +107,7 @@ export default function App() {
             }
           />
           <Route
-            path="/admin"
+            path="/admin/*"
             element={
               <PrivateRoute>
                 <Admin />

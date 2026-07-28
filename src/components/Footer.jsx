@@ -7,8 +7,8 @@ export default function Footer() {
         <div className="container footer-cta-box">
           <h2>Discover products that fit your lifestyle</h2>
           <p>
-            Explore trending categories, compare products intelligently, and
-            enjoy a clean shopping experience from any device.
+            Explore trending categories, save your favorites, and enjoy a clean
+            shopping experience from any device.
           </p>
           <Link to="/shop" className="footer-cta-btn">
             Start Shopping
@@ -21,12 +21,18 @@ export default function Footer() {
           <div className="footer-grid">
             <div>
               <div className="footer-brand">
-                <div className="brand-icon">✦</div>
-                <span>ShopSmart</span>
+                <div className="brand-mark" aria-hidden="true">
+                  SS
+                </div>
+
+                <div className="brand-copy">
+                  <span>ShopSmart</span>
+                  <small>Modern E-Commerce Platform</small>
+                </div>
               </div>
               <p>
-                A premium ecommerce experience with product comparison,
-                wishlist, cart, checkout, and smart shopping features.
+                A premium ecommerce experience with categories, wishlist, cart,
+                checkout, and secure order flow.
               </p>
             </div>
 
@@ -44,6 +50,9 @@ export default function Footer() {
                 </li>
                 <li>
                   <Link to="/cart">Cart</Link>
+                </li>
+                <li>
+                  <Link to="/orders">Orders</Link>
                 </li>
               </ul>
             </div>
@@ -70,9 +79,6 @@ export default function Footer() {
                   <Link to="/shop">Browse Categories</Link>
                 </li>
                 <li>
-                  <Link to="/cart">Compare Products</Link>
-                </li>
-                <li>
                   <Link to="/admin">Admin Panel</Link>
                 </li>
               </ul>
@@ -80,7 +86,7 @@ export default function Footer() {
           </div>
 
           <div className="footer-bottom">
-            <p>© 2026 ShopSmart. All rights reserved.</p>
+            <p>(C) 2026 ShopSmart. All rights reserved.</p>
           </div>
         </div>
       </footer>

@@ -9,6 +9,7 @@ export default function Wishlist() {
     <section className="page-section">
       <div className="container">
         <h1 className="section-title">My Wishlist</h1>
+
         <p className="section-subtitle">
           Save and revisit your favorite products anytime.
         </p>
@@ -16,7 +17,9 @@ export default function Wishlist() {
         {wishlist.length === 0 ? (
           <div className="empty-box">
             <h3>No products in wishlist</h3>
+
             <p>Start browsing and save your favorite items here.</p>
+
             <Link to="/shop" className="hero-primary-btn">
               Continue Browsing
             </Link>
@@ -30,8 +33,8 @@ export default function Wishlist() {
             </div>
 
             <div className="product-grid four-col">
-              {wishlist.map((product) => (
-                <ProductCard key={product.id} product={product} />
+              {wishlist.map((item) => (
+                <ProductCard key={item._id} product={item.product} />
               ))}
             </div>
           </>
